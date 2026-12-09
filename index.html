@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cravd: Lunch is better with a friend</title>
+  <meta name="description" content="Cravd is a social computing prototype for UCSD students: see which friends are free, send a lunch invite that expires on its own, and let Blend pick a dining hall dish you'll both like. COGS 123, Fall 2026." />
+  <meta name="theme-color" content="#182b49" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#idea">Skip to the case study</a>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Cravd, back to top">cravd<span>.</span></a>
+    <nav aria-label="Sections">
+      <ul class="topnav">
+        <li><a href="#story">Prototype</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </nav>
+    <a class="pill pill-blue topbar-try" href="https://cravd-app-murex.vercel.app" target="_blank" rel="noopener">Try it</a>
+  </header>
+
+  <main id="top">
+    <!-- Hero: the navy sky -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Lunch is better with a friend.</h1>
+          <p class="hero-pitch">Cravd is a phone app for UCSD students. It shows which friends are free right now, sends a lunch invite that expires on its own, and picks a dining hall dish you'll both like.</p>
+          <div class="hero-actions">
+            <a class="pill pill-sun" href="https://cravd-app-murex.vercel.app" target="_blank" rel="noopener">
+              Try the prototype
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="hero-link" href="#video">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="m8 5 11 7-11 7Z"/></svg>
+              Watch the talk
+            </a>
+            <a class="hero-link" href="#slides">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>
+              Slides
+            </a>
+          </div>
+          <p class="hero-meta">COGS 123 Social Computing · Fall 2026 · Phase 4<br />Team Cravd: Hernany Torres, Sneha Kuppili, Anushka, Juan Vasquez</p>
+        </div>
+        <figure class="hero-phone">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="img/screen-home.jpg" width="780" height="1688" alt="Cravd's Home screen. A green alert at the top reads 'erin is down! Time to eat.' with Open plan and OK buttons. Below: 'Hungry, hernany?', a search bar, shortcuts for Invite, Blend, Explore and Friends, and an Active now section." />
+            </div>
+          </div>
+          <figcaption>The working prototype, the moment a friend says yes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Our idea -->
+    <section class="section idea" id="idea" aria-labelledby="idea-title">
+      <div class="wrap narrow">
+        <h2 id="idea-title">Most lunches start with “anyone free?”</h2>
+        <p class="lede">At UCSD, eating with friends usually starts with a question in a group chat. It's easy to miss and easy to ignore. Even when someone answers, you still have to agree on a time, a dining hall and something everyone can eat. Often it's simpler to just eat alone.</p>
+        <p>Cravd turns that question into a plan. It makes three things visible that a group chat hides: who is around right now, whether they're down, and which dish works for both of you. Then it gets out of the way: your status switches itself off, and an invite nobody answers quietly disappears.</p>
+        <p>What's new is the combination. Group chats know your friends but not who's free or what's being served. Triton Taste knows the dishes but can't find you someone to eat with. Cravd puts availability, short-lived invites and a fairness-first dish pick on top of the real menus of nine UCSD dining halls.</p>
+      </div>
+    </section>
+
+    <!-- Pinned phone story -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title" class="story-title">How a lunch happens on Cravd</h2>
+        <div class="story-grid">
+          <ol class="chapters">
+            <li class="chapter" data-screen="0">
+              <h3>Say you're down to eat</h3>
+              <p>Tap <strong>I'm free</strong>, pick where you are (near Geisel, say) and for how long. Friends see you under <strong>Active now</strong>. The status turns itself off, so nobody has to remember to say they left.</p>
+              <figure class="inline-phone inline-skip"><div class="phone phone-sm"><div class="phone-screen"><img src="img/screen-home.jpg" width="780" height="1688" loading="lazy" alt="Home screen showing the Active now section and the 'Down to eat?' card with location and duration pickers and an I'm free button." /></div></div></figure>
+            </li>
+            <li class="chapter" data-screen="1">
+              <h3>Send an invite with a clock on it</h3>
+              <p>Choose who, how many people can join, and when: right now, in 10 or 20 minutes, or later. Add a dish if you have one in mind. If nobody answers, the invite disappears 15 minutes after the meet time, so an unanswered ask never lingers.</p>
+              <figure class="inline-phone"><div class="phone phone-sm"><div class="phone-screen"><img src="img/screen-invite.jpg" width="780" height="1688" loading="lazy" alt="Send an invite screen: Who (erin, mango, Sneha kup), how many people are coming, When (Right now, In 10 min, In 20 min, Later), Dish, Note and Who can see it." /></div></div></figure>
+            </li>
+            <li class="chapter" data-screen="2">
+              <h3>See who's down</h3>
+              <p>Friends reply <strong>Down</strong> or <strong>Can't</strong>, or suggest a different time. When someone says yes, an alert drops in at the top of whatever screen you're on: “erin is down! Time to eat.”</p>
+              <figure class="inline-phone inline-alert"><div class="phone phone-sm"><div class="phone-screen"><img src="img/screen-home.jpg" width="780" height="1688" loading="lazy" alt="The green live alert 'erin is down! Time to eat.' at the top of the Home screen." /></div></div></figure>
+            </li>
+            <li class="chapter" data-screen="3">
+              <h3>Let Blend pick, fairly</h3>
+              <p>Blend compares two people's favorites, flavor words and allergies. It ranks dishes by how well they suit whoever is <em>less</em> matched, so the top pick works for both of you instead of mostly for one. It never suggests either person's allergens, and it drops breakfast after 11am.</p>
+              <figure class="inline-phone"><div class="phone phone-sm"><div class="phone-screen"><img src="img/screen-blend.jpg" width="780" height="1688" loading="lazy" alt="Blend screen with Sneha kup selected. A navy top-pick card shows Birria Loaded Fries from Sixth, 'Fits both your tastes: spicy, savory, crispy', and a yellow 'Invite Sneha kup to this' button." /></div></div></figure>
+            </li>
+            <li class="chapter" data-screen="4">
+              <h3>Real food from real dining halls</h3>
+              <p>Explore lists 31 real dishes from nine UCSD dining halls, with student reviews and a <strong>Send to a friend</strong> button on each. After the meal, you post one photo together, as one shared plate or as separate plates.</p>
+              <figure class="inline-phone"><div class="phone phone-sm"><div class="phone-screen"><img src="img/screen-explore.jpg" width="780" height="1688" loading="lazy" alt="Explore screen with category chips and Suggested meals: Birria Loaded Fries from Sixth and Dobu Jorim Tofu Bowl from 64 Degrees, each with review counts and a Send to a friend button." /></div></div></figure>
+            </li>
+          </ol>
+          <div class="story-stage" aria-hidden="true">
+            <div class="phone phone-stage">
+              <div class="phone-screen">
+                <img class="stage-img is-active" data-index="0" data-focus="status" src="img/screen-home.jpg" width="780" height="1688" alt="" />
+                <img class="stage-img" data-index="1" src="img/screen-invite.jpg" width="780" height="1688" alt="" />
+                <img class="stage-img" data-index="2" data-focus="alert" src="img/screen-home.jpg" width="780" height="1688" alt="" />
+                <img class="stage-img" data-index="3" src="img/screen-blend.jpg" width="780" height="1688" alt="" />
+                <img class="stage-img" data-index="4" src="img/screen-explore.jpg" width="780" height="1688" alt="" />
+                <span class="stage-ring" data-for="0" style="top: 59.4%; height: 20.7%;"></span>
+                <span class="stage-ring" data-for="2" style="top: 7.6%; height: 9.8%;"></span>
+              </div>
+            </div>
+            <ol class="stage-dots">
+              <li class="is-active"></li><li></li><li></li><li></li><li></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social setting -->
+    <section class="section" id="setting" aria-labelledby="setting-title">
+      <div class="wrap narrow">
+        <h2 id="setting-title">The setting: lunch between classes</h2>
+        <p>Lunch at UCSD happens in the gaps between classes, across dining halls spread over the colleges: 64 Degrees, Canyon Vista, Sixth, Pines, OceanView, Ventanas, Foodworx, The Bistro and Seventh Market. The people you'd eat with are classmates, roommates and friends from your college, each on a different schedule. A plan has to come together in minutes, not days.</p>
+        <p>That makes lunch an unusual social setting for an app. The stakes are low, since it's one meal, but asking still carries a small social risk: nobody wants to be the person whose “anyone free?” gets no reply. And the decision is shared, since two people with different tastes and allergies have to land on one place.</p>
+        <div class="todo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Fill in:</strong> a photo of the setting (a dining hall at lunch, or your testing room) to visualize the social context.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap narrow">
+        <h2 id="research-title">What students juggle today</h2>
+        <p>Before Cravd, getting lunch with someone meant stitching tools together. Each one covers part of the job, and none covers all of it.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of existing tools">
+          <table class="compare">
+            <caption class="visually-hidden">What each tool knows</caption>
+            <thead>
+              <tr><th scope="col">Tool</th><th scope="col">Your friends</th><th scope="col">Who's free now</th><th scope="col">What's being served</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Group chats (iMessage, GroupMe, DMs)</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+              <tr><th scope="row">Triton Taste dish ratings</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">HDH dining menus</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Scheduling polls (When2meet)</th><td class="part">Partly</td><td class="part">Days ahead</td><td class="no">No</td></tr>
+              <tr class="ours"><th scope="row">Cravd</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="todo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Fill in:</strong> your preliminary research from P1/P2: who you interviewed or surveyed, how many, how you recruited them, and the two or three findings that pointed you toward Cravd, with one quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline: the sky returns -->
+    <section class="timeline" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">Ten weeks, two rounds of testing</h2>
+        <p class="timeline-lede">We built Cravd as a working web app (React, Firebase, deployed on Vercel) so classmates could use it on their own phones during each session.</p>
+        <div class="horizon" aria-hidden="true"><span class="sun"></span></div>
+        <ol class="stops">
+          <li>
+            <h3>Weeks 1–6</h3>
+            <p class="stop-name">Research and concept</p>
+            <p>Studied the readings and the social setting, built the P2 research deck, and settled on lunch coordination.</p>
+          </li>
+          <li>
+            <h3>Week 8</h3>
+            <p class="stop-name">Prototype 1 and session 1</p>
+            <p>Nov 16–20: from an empty repo to a class demo. Skeleton, messaging and invite replies, friends, Explore with real dishes, then invite alerts and 15-minute meet times.</p>
+          </li>
+          <li>
+            <h3>Week 10</h3>
+            <p class="stop-name">Prototype 2 and session 2</p>
+            <p>Dec 3–4: separate plates, Blend from anywhere, party size, an animated Blend loading screen, fairer Blend scoring and a redesign in UC San Diego colors.</p>
+          </li>
+          <li>
+            <h3>Finals week</h3>
+            <p class="stop-name">Share it</p>
+            <p>This portfolio, the final deck and the recorded talk.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Testing -->
+    <section class="section" id="testing" aria-labelledby="testing-title">
+      <div class="wrap narrow">
+        <h2 id="testing-title">Round 1: the class demo</h2>
+        <p class="round-when">Week 8 · first working prototype</p>
+        <p>Our first prototype was already a real app. Classmates made a profile on their own phone with a name, two to four flavor words and any allergies, then added each other as friends. From there they could mark themselves free, send and answer invites, browse real dining hall dishes and post a meal together.</p>
+
+        <div class="evidence">
+          <div>
+            <h3>What people did</h3>
+            <div class="todo">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <p><strong>Fill in:</strong> how you ran the session (room, number of participants, tasks you gave them), then the behaviors you saw: who sent invites, who answered, where people got stuck, what they ignored.</p>
+            </div>
+          </div>
+          <div>
+            <h3>What people said</h3>
+            <div class="todo">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <p><strong>Fill in:</strong> two or three real quotes from your feedback form or notes, with who said them (for example “P3, third-year”).</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="changes-title">Between the rounds</h3>
+        <ul class="changes">
+          <li><strong>Invite alerts.</strong> A “down” reply now interrupts whatever screen you're on instead of waiting in a list.</li>
+          <li><strong>Flavor words with real examples.</strong> Each word on sign-up shows dishes it matches, so “savory” means something on this campus.</li>
+          <li><strong>Separate plates.</strong> In a shared plan everyone picks their own dish, and can only change their own.</li>
+          <li><strong>Party size.</strong> Invites ask “How many people are coming with you?”, so a group lunch has a real table size.</li>
+          <li><strong>Fairer Blend scoring.</strong> Blend ranks by the less-matched person first, then total fit, then what other students like. It can now be started from Home or a friend's profile.</li>
+          <li><strong>Home in priority order</strong> (invites waiting for you first, then your plans, then who's active) and a redesign in UC San Diego colors.</li>
+        </ul>
+        <div class="todo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Fill in:</strong> which round 1 feedback led to each change.</p>
+        </div>
+
+        <h2 class="round-two">Round 2: Week 10</h2>
+        <p class="round-when">Week 10 · second prototype</p>
+        <p>The second round tested the whole meal, from invite to dish to a shared post. The prototype logs every invite on its own, including which screen it was sent from, so this time we have numbers for what people did, not only what they told us.</p>
+
+        <figure class="data" aria-labelledby="funnel-cap">
+          <figcaption id="funnel-cap" class="data-cap">What happened to the 20 invites sent during the session</figcaption>
+          <ol class="funnel">
+            <li style="--v:1"><span class="funnel-label">Invites sent</span><span class="funnel-bar"></span><span class="funnel-num">20</span></li>
+            <li style="--v:.75"><span class="funnel-label">Someone said yes</span><span class="funnel-bar"></span><span class="funnel-num">15</span></li>
+            <li style="--v:.70"><span class="funnel-label">Dish locked in</span><span class="funnel-bar"></span><span class="funnel-num">14</span></li>
+            <li style="--v:.25" class="is-drop"><span class="funnel-label">Posted the meal together</span><span class="funnel-bar"></span><span class="funnel-num">5</span></li>
+          </ol>
+          <p class="data-note">18 people active. Median time to answer an invite: 18 seconds. Median time from a yes to a locked-in dish: 24 seconds. Logged by the prototype itself, counting every invite sent on or after Dec 4.</p>
+        </figure>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Invites by the screen they were sent from">
+          <table class="compare paths">
+            <caption>Where invites started</caption>
+            <thead><tr><th scope="col">Screen</th><th scope="col">Sent</th><th scope="col">Got a yes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Friends page</th><td>6</td><td>5</td></tr>
+              <tr><th scope="row">The + Invite button</th><td>5</td><td>5</td></tr>
+              <tr><th scope="row">Active now</th><td>3</td><td>1</td></tr>
+              <tr><th scope="row">Send to a friend (messages)</th><td>3</td><td>1</td></tr>
+              <tr><th scope="row">Dish page</th><td>2</td><td>2</td></tr>
+              <tr><th scope="row">Profile invite button</th><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="evidence">
+          <div>
+            <h3>What people did</h3>
+            <p>Most invites went to one friend (15 of 20), and five were group invites with an average table of 2.6. Answers came almost instantly, but that's partly the room: everyone was together and expecting invites. The big drop came after the meal plan was settled, when only 5 of 15 accepted plans ended in a shared post. Invites sent from Active now, the feature built around visibility, converted worst, though three invites is far too few to conclude anything.</p>
+            <div class="todo">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <p><strong>Fill in:</strong> how session 2 was set up, confirm these numbers are session-only (no team test invites), and add what you observed in the room.</p>
+            </div>
+          </div>
+          <div>
+            <h3>What people said</h3>
+            <div class="todo">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <p><strong>Fill in:</strong> quotes from session 2, ideally one about Blend and one about invites.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="changes-title">What we'd change next</h3>
+        <ul class="changes">
+          <li><strong>Make posting part of the meal, not homework after it.</strong> Two in three accepted plans never got posted.</li>
+          <li><strong>Rethink Active now.</strong> Seeing who's free didn't turn into invites as well as picking a friend directly did. A one-tap “join” on an active friend could close that gap.</li>
+          <li><strong>Test outside the classroom.</strong> Answers took seconds because everyone was in one room. Real lunches happen across campus, between classes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="section reflection" id="reflection" aria-labelledby="reflection-title">
+      <div class="wrap narrow">
+        <h2 id="reflection-title">What testing revealed about lunch as a social structure</h2>
+        <p class="lede">A lunch invite looks like a scheduling problem. Testing it showed us it's a social one: visibility, risk, audience and trust decide whether anyone taps <strong>I'm free</strong>.</p>
+
+        <article class="concept">
+          <h3>Making availability visible, without making it awkward</h3>
+          <p class="cite">Erickson &amp; Kellogg, Social Translucence (TOCHI 2000)</p>
+          <p>Erickson and Kellogg argue that social systems work when they make social cues visible, so that people become aware of each other and feel accountable for what they do. Cravd is built on that idea. <strong>Active now</strong> makes availability visible, an invite makes the ask visible, and a “Down” or “Can't” reply makes the answer accountable.</p>
+          <p>Translucence cuts both ways. A visible ask can also become a visible rejection. That's why a status turns itself off and an unanswered invite expires 15 minutes after the meet time: the system shows enough to coordinate, then forgets.</p>
+          <p>Visibility alone wasn't enough. In Week 10, picking a friend directly led to invites that got a yes (10 of 11 from the Friends page and the + button), while seeing someone under Active now led to only 1 of 3. Knowing someone is free is awareness; asking them is still a separate, riskier step.</p>
+          <div class="todo">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <p><strong>Fill in:</strong> what you saw in the room. For example, did people mark themselves free, or wait to see who else did first?</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <h3>The empty room, and whether Cravd reaches critical mass</h3>
+          <p class="cite">Kraut et al., Dealing with Newcomers (2012)</p>
+          <p>Kraut and colleagues show that communities keep newcomers when the first experience pays off quickly. On Cravd, every new account starts with zero friends, so the first screen a newcomer sees can be empty. Our Home screen says so plainly (“No friends are active right now. You can still invite everyone and see who's down.”) and points to the one action that still works.</p>
+          <p>Cravd is only useful if your friends are on it too, so it needs critical mass, but not campus-wide. A lunch group is three to six people. If one person brings their friend group, that small network works on day one. That's also its weakness: a group that already coordinates well in a group chat has little reason to switch.</p>
+          <div class="todo">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <p><strong>Fill in:</strong> how quickly people added friends in each session, and whether anyone said they'd keep using it.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <h3>Who's watching when you post</h3>
+          <p class="cite">Marwick &amp; boyd (2011); Bernstein et al. (2013)</p>
+          <p>Marwick and boyd describe the imagined audience: people write for the audience they picture, not the one that actually sees them. Bernstein and colleagues found people badly underestimate how many people see what they post. Cravd mixes audiences. Invites go to friends, while reviews and meal posts can surface under “Popular on campus.” That's why every invite asks <strong>Who can see it</strong> and defaults to “Just who I picked.”</p>
+          <div class="todo">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <p><strong>Fill in:</strong> anything participants said about who would see their posts or reviews.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <h3>Values in the defaults: allergies and trust</h3>
+          <p class="cite">Friedman et al., Value Sensitive Design (2013)</p>
+          <p>Value sensitive design asks whose values a system serves, including the people it affects indirectly. Allergies are where Cravd's values show. Blend never suggests a dish that conflicts with either person's allergies, but sharing your allergies with friends is opt-in. Our allergen tags are the team's estimates, not official HDH labels, so the honest next step is to source them properly before anyone relies on them.</p>
+        </article>
+
+        <h3 class="verdict-title">Our honest read</h3>
+        <p>Cravd fits the setting. Lunch is frequent, short and tied to a place, and saying yes costs little. The pieces that matter most turned out to be the social ones: lowering the risk of asking, keeping audiences small and making a shared choice feel fair. The open risk is reach. Cravd works for a friend group that adopts it together, and it struggles when you're the only one of your friends on it.</p>
+      </div>
+    </section>
+
+    <!-- What we learned -->
+    <section class="section learned" id="learned" aria-labelledby="learned-title">
+      <div class="wrap narrow">
+        <h2 id="learned-title">What we learned</h2>
+        <ol class="lessons">
+          <li>
+            <h3>Lowering the cost of asking matters as much as the ask.</h3>
+            <p>Status that switches itself off and invites that expire made it safer to put yourself out there.</p>
+          </li>
+          <li>
+            <h3>A pick for two has to be fair, not just good.</h3>
+            <p>Ranking by the less-matched person changed Blend from “my favorite, which you'll tolerate” into a real compromise.</p>
+          </li>
+          <li>
+            <h3>Building the real thing early paid off.</h3>
+            <p>Because classmates used a working app on their own phones, we saw real social behavior rather than reactions to mockups.</p>
+          </li>
+        </ol>
+        <div class="todo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Fill in:</strong> check these three against your session notes and replace any your evidence doesn't support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slides, talk, prototype -->
+    <section class="section media" id="talk" aria-labelledby="talk-title">
+      <div class="wrap">
+        <h2 id="talk-title">See it, hear it, try it</h2>
+        <a class="try-card" href="https://cravd-app-murex.vercel.app" target="_blank" rel="noopener">
+          <div>
+            <h3>The prototype</h3>
+            <p>Open it on your phone and choose <strong>I'm new</strong> to make a profile. It's a class prototype, so there's no password.</p>
+          </div>
+          <span class="pill pill-sun">Open Cravd <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <div class="media-grid">
+          <div class="media-item" id="video">
+            <h3>Recorded talk</h3>
+            <div class="todo todo-frame">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="m8 5 11 7-11 7Z"/></svg>
+              <p><strong>Fill in:</strong> paste the public video link (YouTube or Google Drive) and it gets embedded here.</p>
+            </div>
+          </div>
+          <div class="media-item" id="slides">
+            <h3>Final slides</h3>
+            <div class="todo todo-frame">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>
+              <p><strong>Fill in:</strong> paste the Google Slides link (shared as “Anyone with the link can view”) and it gets embedded here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap narrow">
+        <h2 id="team-title">Team Cravd</h2>
+        <p>As a team we chose the concept, ran both prototyping sessions and wrote the final deck together. Below are each person's contributions, with the code drawn from our commit history.</p>
+        <ul class="members">
+          <li>
+            <h3>Hernany Torres</h3>
+            <p>Set up the app skeleton and the class demo flow (onboarding, Active now on Home, collaborative meal posts, real dining hall dishes, friend activity). Built separate plates, Blend entry points and demo reset tools, then led the Week 10 redesign and the fairer Blend scoring.</p>
+          </li>
+          <li>
+            <h3>Sneha Kuppili</h3>
+            <p>Built messaging and invite responses, the animated Blend loading screen and its layout, and the shared color and type variables behind the app's look.</p>
+          </li>
+          <li>
+            <h3>Anushka</h3>
+            <p>Built profile flavor words, the photo strip and favorites visibility, then polished the Profile and Friends screens.</p>
+          </li>
+          <li>
+            <h3>Juan Vasquez</h3>
+            <p>Built friends management and the Explore page for browsing dining hall food.</p>
+          </li>
+        </ul>
+        <div class="todo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Fill in:</strong> Anushka's last name, and each person's non-code work (research, session facilitation, feedback forms, slides, script, editing the video).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section class="section refs" id="references" aria-labelledby="refs-title">
+      <div class="wrap narrow">
+        <h2 id="refs-title">References</h2>
+        <ul class="ref-list">
+          <li>Erickson, T., &amp; Kellogg, W. A. (2000). Social translucence: An approach to designing systems that support social processes. <em>ACM Transactions on Computer-Human Interaction, 7</em>(1), 59–83.</li>
+          <li>Kraut, R. E., Burke, M., Riedl, J., &amp; Resnick, P. (2012). Dealing with newcomers. In R. E. Kraut &amp; P. Resnick, <em>Building Successful Online Communities: Evidence-Based Social Design</em> (pp. 179–230). MIT Press.</li>
+          <li>Marwick, A. E., &amp; boyd, d. (2011). I tweet honestly, I tweet passionately: Twitter users, context collapse, and the imagined audience. <em>New Media &amp; Society, 13</em>(1), 114–133.</li>
+          <li>Bernstein, M. S., Bakshy, E., Burke, M., &amp; Karrer, B. (2013). Quantifying the invisible audience in social networks. <em>Proceedings of CHI 2013</em>.</li>
+          <li>Friedman, B., Kahn, P. H., Jr., Borning, A., &amp; Huldtgren, A. (2013). Value sensitive design and information systems. In <em>Early Engagement and New Technologies: Opening Up the Laboratory</em> (pp. 55–95). Springer.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top" aria-label="Cravd, back to top">cravd<span>.</span></a>
+      <p>Made by Team Cravd for COGS 123 Social Computing, UC San Diego, Fall 2026. Dish names and dining halls come from Triton Taste, used with permission. Screens are from the working prototype and show classmates' demo profiles.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
